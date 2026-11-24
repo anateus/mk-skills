@@ -21,9 +21,9 @@ Evidence expires when code, inputs, configuration, or environment relevant to th
 
 For a changed CLI, run its non-TTY entrypoint: missing-input errors and exit codes, layered help/examples, composable output, and dry-run and retry behavior where relevant. Specifications and unit-only checks cannot establish the executable contract.
 
-For comparisons, pair outcomes on the same cases, commands, warmup, and environment. Report failures separately, and compare against the claimed threshold. Repeats on one case are not independent. For decision-relevant uncertainty, use `reasoning-under-uncertainty` when available; it cannot replace missing evidence.
+For claims of improvement, regression, or no difference, read [comparative evidence](references/comparative-evidence.md). Pair outcomes by case; repeats are not independent cases. Separate detection, decisions, failures, and effort.
 
-Synthesis and subagent handoff must not strengthen evidence. Carry reviewer caveats and open verification gaps forward until a direct check resolves each one. Distinguish a producer emitting success from a consumer accepting it, such as successful checks versus branch protection permitting a merge. A coordinator must not label acceptance as verified or acceptance-aligned from a weaker proxy; retain the narrower result and unresolved consumer check.
+Do not let a handoff strengthen the evidence. Check the actual consumer: a successful check is not proof that branch protection permits a merge, and a block for an unrelated reason is not proof the defect was found. Report missing evidence separately from a failed check or a clean result.
 
 For PR checks, read [PR check triage](../diagnosing-bugs/references/pr-check-triage.md).
 
