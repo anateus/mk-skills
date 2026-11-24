@@ -1,6 +1,6 @@
 ---
 name: verifying-work
-description: Tie completion and readiness claims to direct evidence. Use when asked to verify, test, confirm, or double-check, and before claiming work is correct, complete, passing, or clean.
+description: Verify changes and calibrate conclusions against direct evidence. Use before reporting that work is fixed, passing, complete, or ready, or that an experiment showed an improvement, regression, or no difference, even if no one explicitly asks for verification.
 ---
 
 # Verifying Work
@@ -21,7 +21,7 @@ Evidence expires when code, inputs, configuration, or environment relevant to th
 
 For a changed CLI, run its non-TTY entrypoint: missing-input errors and exit codes, layered help/examples, composable output, and dry-run and retry behavior where relevant. Specifications and unit-only checks cannot establish the executable contract.
 
-For comparative or performance claims, capture baseline and changed-state evidence with the same command, inputs, warmup, and environment. Compare the observed result with the claimed threshold; missing baselines, noise, or confounding differences leave the comparison inconclusive.
+For comparisons, pair outcomes on the same cases, commands, warmup, and environment. Report failures separately, and compare against the claimed threshold. Repeats on one case are not independent. For decision-relevant uncertainty, use `reasoning-under-uncertainty` when available; it cannot replace missing evidence.
 
 Synthesis and subagent handoff must not strengthen evidence. Carry reviewer caveats and open verification gaps forward until a direct check resolves each one. Distinguish a producer emitting success from a consumer accepting it, such as successful checks versus branch protection permitting a merge. A coordinator must not label acceptance as verified or acceptance-aligned from a weaker proxy; retain the narrower result and unresolved consumer check.
 
