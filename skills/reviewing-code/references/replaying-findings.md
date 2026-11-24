@@ -74,6 +74,10 @@ Run the old and the new guidance on the same cases, hosts, and models, with repe
 
 `--host omp` runs the host's own skill discovery over the frozen snapshot and keeps subagents on the model under test, so the levels that need a fresh reader can run. The `claude` and `codex` hosts get the catalog as text and have no subagent tool, so a run there cannot go past separate passes.
 
+Before spending on a full comparison, check whether the baseline exhibits the failure you want to fix: a missed defect, an undercall, or a false blocker. Repeat a baseline run if one result could be noise. If the baseline already passes every case, choose harder cases before adding arms. Use cases that motivated the wording to tune it, not to confirm it. Confirm any gain on fresh cases, including controls with real but bounded defects when testing severity.
+
+After the first run, compare the evaluator's captured skill tree, mode policy, and evaluator with the intended pin. Checking the staging directory or the runner alone does not establish what the reviewer saw. Check the frozen fixture's BASE and HEAD behavior at its actual consumer before running reviews.
+
 Before grading, read the traces for what each run did, from tool-call inputs only: whether it read `SKILL.md`, which references it opened, whether it started other readers, and what it executed. A reference nobody opens cannot have helped, and a run that failed or timed out did not review.
 
 Grade blind to the arm, one criterion per recorded defect: the report identifies that defect at that location. This measures recall of known findings; the recorded list is not the complete set of defects in the change.
