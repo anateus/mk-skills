@@ -1,0 +1,8 @@
+extends: existence
+message: "Review '%s'; remove redundant qualifiers without overstating certainty."
+level: suggestion
+scope: ~text.frontmatter
+ignorecase: true
+tokens:
+  - '(?:could|can|may|might) (?:potentially|possibly)'
+  - '(?:could|may|might) (?:perhaps|conceivably)'

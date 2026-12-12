@@ -1,10 +1,13 @@
+import hashlib
 import json
+import os
 from pathlib import Path
 import shutil
 import subprocess
 import sys
 import tempfile
 import unittest
+import zipfile
 
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -79,6 +82,112 @@ robust = True
             'Humanizer.Dashes': 2, 'Humanizer.Bold': 1,
             'Humanizer.SetupReveals': 1,
         })
+
+    def test_deep_is_opt_in_and_reports_advice_once(self):
+        source = ('Experts say this could potentially fail. It is substantially faster.\n\n'
+                  'The customer feedback analysis pipeline stalled.\n\n'
+                  'Engineers build. Managers ship.\n\n'
+                  'The tool checks inputs, validates records, and stores results. '
+                  'It reads files, parses data, and writes reports.\n')
+        default = self.report(source)
+        self.assertEqual(default['counts'], {'Humanizer.Hedges': 1})
+        self.assertNotIn('advisory', default)
+        report = self.report(source, '--profile', 'deep', '--profile', 'deep')
+        self.assertEqual(report['strong'], {})
+        self.assertEqual(report['weak'], default['weak'])
+        self.assertEqual(report['advisory'], {'HumanizerDeep.' + name: 1 for name in (
+            'IncompleteComparison', 'VagueAttributions', 'StackedHedges',
+            'NounString', 'ParallelStaccato', 'VerbTricolonDensity')})
+        self.assertEqual(len(report['findings']), 6)
+        for item in report['findings']:
+            self.assertEqual(item['profile'], 'deep')
+            self.assertTrue(item['message'])
+
+    def test_deep_preserves_baselines_and_markdown_exclusions(self):
+        source = '''---
+title: Experts say
+---
+`Experts say` the parser is substantially faster than v1.
+
+> Experts say the parser is significantly faster.
+
+```
+Experts say the parser is significantly faster.
+```
+
+Compared with v1, the parser is significantly faster.
+
+The new parser is significantly faster.
+'''
+        report = self.report(source, '--profile', 'deep', '--details',
+                             'HumanizerDeep.IncompleteComparison')
+        self.assertEqual(report['advisory'], {'HumanizerDeep.IncompleteComparison': 1})
+        self.assertEqual([f['line'] for f in report['findings']], [14])
+
+    def test_missing_packages_never_return_partial_results(self):
+        with tempfile.TemporaryDirectory() as directory:
+            result = subprocess.run(
+                [sys.executable, str(SCRIPT), '-', '--profile', 'deep', '--profile', 'docs'],
+                input='Experts say the change works.', text=True, capture_output=True,
+                env={**os.environ, 'XDG_CACHE_HOME': directory})
+            self.assertEqual(result.returncode, 2)
+            self.assertIn('--install docs', result.stderr)
+            self.assertEqual(result.stdout, '')
+            self.assertEqual(list(Path(directory).iterdir()), [])
+
+    def test_pinned_install_error_severity_and_cache_repair(self):
+        # A local release exercises the installer and real Vale without network access.
+        with tempfile.TemporaryDirectory() as directory:
+            archive = Path(directory) / 'Prompts.zip'
+            with zipfile.ZipFile(archive, 'w') as package:
+                package.writestr('Prompts/Vague.yml', '''extends: existence
+message: "Specify what to do."
+level: error
+tokens:
+  - Handle errors
+''')
+            digest = hashlib.sha256(archive.read_bytes()).hexdigest()
+            program = '''
+import runpy, sys
+sys.path.insert(0, sys.argv[1])
+import vale_profiles
+vale_profiles.PACKAGES['Prompts'] = (sys.argv[2], sys.argv[3],
+                                    vale_profiles.PACKAGES['Prompts'][2])
+sys.argv = sys.argv[4:]
+runpy.run_path(sys.argv[0], run_name='__main__')
+'''
+
+            def run(*args):
+                return subprocess.run(
+                    [sys.executable, '-c', program, str(SCRIPT.parent), archive.as_uri(),
+                     digest, str(SCRIPT), *args], text=True, capture_output=True,
+                    input='Let that sink in. Handle errors. Experts say it works.',
+                    env={**os.environ, 'XDG_CACHE_HOME': directory})
+
+            setup = ('--install', 'instructions')
+            scan = ('-', '--profile', 'instructions', '--profile', 'deep', '--json')
+            original = archive.read_bytes()
+            archive.write_bytes(b'bad release')
+            self.assertIn('SHA-256', run(*setup).stderr)
+            self.assertEqual(run(*scan).returncode, 2)
+            archive.write_bytes(original)
+            installed = run(*setup)
+            self.assertEqual(installed.returncode, 0, installed.stderr)
+            archive.unlink()
+            result = run(*scan)
+            self.assertEqual(result.returncode, 0, result.stderr)
+            report = json.loads(result.stdout)
+            self.assertEqual(report['strong'], {'Humanizer.StageOpeners': 1})
+            self.assertEqual(report['advisory'], {
+                'Prompts.Vague': 1, 'HumanizerDeep.VagueAttributions': 1})
+            selected = json.loads(run(*scan, '--details', 'Prompts.Vague').stdout)
+            self.assertEqual([f['match'] for f in selected['findings']], ['Handle errors'])
+            self.assertEqual(selected['counts'], report['counts'])
+            next(Path(directory).rglob('Vague.yml')).unlink()
+            self.assertEqual(run(*scan).returncode, 2)
+            archive.write_bytes(original)
+            self.assertEqual(run(*setup).returncode, 0)
+            self.assertEqual(json.loads(run(*scan).stdout), report)
 
     def test_requested_setup_reveals_are_weak_and_expandable(self):
         sources = [

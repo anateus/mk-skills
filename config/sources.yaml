@@ -402,6 +402,26 @@
       ]
     },
     {
+      "name": "vale-ai-tells",
+      "url": "https://github.com/tbhb/vale-ai-tells",
+      "branch": "main",
+      "reviewedCommit": "dd60c5dc0d5432f71b0113fe2003fb06d069a71f",
+      "license": "MIT",
+      "mappings": [
+        {
+          "localSkill": "humanizer",
+          "upstreamPaths": [
+            "styles/ai-tells/IncompleteComparison.yml",
+            "styles/ai-tells/VagueAttributions.yml",
+            "styles/ai-tells/StackedHedges.yml",
+            "styles/ai-tells/NounString.yml",
+            "styles/ai-tells/ParallelStaccato.yml",
+            "styles/ai-tells/VerbTricolonDensity.yml"
+          ]
+        }
+      ]
+    },
+    {
       "name": "elephant-goldfish-model",
       "url": "https://github.com/google/elephant-goldfish-model",
       "branch": "main",

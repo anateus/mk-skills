@@ -98,11 +98,11 @@ Use either plugin-provided artifact hooks or the standalone installer. Enabling 
 
 The update command does not install skills added to the repository after your original installation. If `subagent-artifact-discipline` is not present under `~/.agents/skills`, run the one-time `skills add` command above before the installer.
 
-For a project-only skills installation without hooks, use `pnpx skills add anateus/mk-skills`. Don’t install skills separately with that command when using the plugin, or you may get duplicate skill entries. Ordinary execution skills are self-contained and work offline after installation. Network access is used only for deliberate upstream curation; [`curating-skills`](skills/curating-skills/SKILL.md) also requires an mk-skills source checkout, reviews pinned sources, and produces a manual merge report without overwriting local skills.
+For a project-only skills installation without hooks, use `pnpx skills add anateus/mk-skills`. Don’t install skills separately with that command when using the plugin, or you may get duplicate skill entries. Ordinary execution skills work offline after installation. Humanizer can download optional Vale packages during explicit setup. [`curating-skills`](skills/curating-skills/SKILL.md) requires network access and an mk-skills source checkout to review pinned sources and produce a manual merge report without overwriting local skills.
 
 ## Validate
 
-Humanizer uses optional [Vale checks](skills/humanizer/references/prose-checks.md): install Vale 3.20+ (`brew install vale` on macOS), then run `python3 skills/humanizer/scripts/prose-check.py draft.md`. Strong cues include locations; weak cues are counts that `--details RULE` can expand. Scans are local and never rewrite files. The skill still handles short edits or a missing Vale installation through its compact checklist.
+Humanizer uses optional [Vale checks](skills/humanizer/references/prose-checks.md). Install Vale 3.20+ (`brew install vale` on macOS), then run `python3 skills/humanizer/scripts/prose-check.py draft.md`. Add `--profile deep` for six more checks without a download. For a focused review, install a profile once (`--install clarity`), then select it with `--profile clarity`. Scans stay local and never rewrite files.
 
 Install the contract-inventory test dependencies once (Node 22.12+, Python 3.9+ for scanning, and an isolated Python 3.12 environment for model generation), then run repository-owned hook, structure, helper, curation, Humanizer, evaluation-runner, and bundled Python/shell checks, optional plugin-schema validation, and the diff check:
 

@@ -220,6 +220,7 @@ class ReviewUpstreamsTests(unittest.TestCase):
             "antithesis-skills",
             "cursor-plugins",
             "elephant-goldfish-model",
+            "vale-ai-tells",
         }
         expected_licenses = {
             "matt-pocock-skills": "MIT",
@@ -230,6 +231,7 @@ class ReviewUpstreamsTests(unittest.TestCase):
             "antithesis-skills": "Apache-2.0",
             "cursor-plugins": "MIT",
             "elephant-goldfish-model": "Apache-2.0",
+            "vale-ai-tells": "MIT",
         }
         sources = {source["name"]: source for source in manifest["sources"]}
         self.assertEqual(expected, set(sources))
@@ -281,6 +283,14 @@ class ReviewUpstreamsTests(unittest.TestCase):
              "reviewing-code", "curating-skills"},
             {mapping["localSkill"] for mapping in egm["mappings"]},
         )
+        deep = sources["vale-ai-tells"]
+        self.assertEqual("https://github.com/tbhb/vale-ai-tells", deep["url"])
+        self.assertEqual("main", deep["branch"])
+        self.assertEqual(["humanizer"], [m["localSkill"] for m in deep["mappings"]])
+        names = {Path(path).stem for path in deep["mappings"][0]["upstreamPaths"]}
+        style = ROOT / "skills/humanizer/styles/HumanizerDeep"
+        self.assertEqual(names, {path.stem for path in style.glob("*.yml")})
+        self.assertIn("Copyright (c) 2025-2026 Tony Burns", (style / "LICENSE").read_text())
         for name in expected:
             source = sources[name]
             self.assertRegex(source["reviewedCommit"], r"^[0-9a-f]{40}$")

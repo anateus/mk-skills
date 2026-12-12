@@ -1,0 +1,6 @@
+extends: occurrence
+message: "Review the %d verb tricolons in this paragraph; vary the lists if useful."
+level: suggestion
+scope: paragraph
+max: 1
+token: '((?:\w+ly )?\w+s [^,.!?\n]+, (?:\w+ly )?\w+s [^,.!?\n]+, (?:and|or) (?:\w+ly )?\w+s [^,.!?\n]+|(?:\w+ly )?\w+ing [^,.!?\n]+, (?:\w+ly )?\w+ing [^,.!?\n]+, (?:and|or) (?:\w+ly )?\w+ing [^,.!?\n]+|(?:\w+ly )?\w+ed [^,.!?\n]+, (?:\w+ly )?\w+ed [^,.!?\n]+, (?:and|or) (?:\w+ly )?\w+ed [^,.!?\n]+)'

@@ -1,0 +1,11 @@
+extends: sequence
+message: "Review '%[2]s %[3]s %[4]s %[5]s'; clarify how these nouns relate."
+level: suggestion
+scope: sentence
+tokens:
+  - negate: true
+    tag: ^NNS?$
+  - tag: ^NNS?$
+  - tag: ^NNS?$
+  - tag: ^NNS?$
+  - tag: ^NNS?$

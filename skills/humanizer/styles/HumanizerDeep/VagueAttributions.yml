@@ -1,0 +1,15 @@
+extends: existence
+message: "Check whether '%s' needs a specific source."
+level: suggestion
+scope: ~text.frontmatter
+ignorecase: true
+tokens:
+  - '(?:some |many |several |numerous )?experts (?:argue|suggest|believe|say|agree|warn|note|predict|contend|recommend|have (?:noted|argued|suggested|warned))'
+  - 'industry (?:reports (?:suggest|indicate|show)|experts|observers|analysts)'
+  - '(?:some |many |several )?(?:analysts|observers|researchers)'
+  - 'observers (?:have cited|have noted|note)'
+  - '(?:some )?critics (?:argue|suggest|contend|have noted|have argued)'
+  - '(?:studies|research) (?:show|suggest|indicate|shows|suggests|indicates|have shown|have found|has shown|has found) that'
+  - '(?:several|numerous) studies'
+  - 'a growing (?:body of (?:research|evidence)|number of experts)'
+  - 'the (?:evidence|data|research) suggests'

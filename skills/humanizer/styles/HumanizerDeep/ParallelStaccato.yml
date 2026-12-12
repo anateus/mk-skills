@@ -1,0 +1,9 @@
+extends: existence
+message: "Review the rhythm of '%s'; combine or vary the sentences if useful."
+level: suggestion
+scope: ~text.frontmatter
+nonword: true
+tokens:
+  - '\b[A-Z][a-z]+ [a-z]+s?\. [A-Z][a-z]+ [a-z]+s?\.'
+  - '\bThe [a-z]+ [a-z]+s?\. The [a-z]+ [a-z]+s?\.'
+  - '\b[A-Z][a-z]+ [^.!?\n]+\. [A-Z][a-z]+ (?:doesn''t|don''t|does not|do not)\.'

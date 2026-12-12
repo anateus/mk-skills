@@ -1526,6 +1526,17 @@
       "summary": "Do not adopt two-clean-round and five-round constants, retry-once rules, refusal to review without a subagent tool, the egm-lite command state machine with its checklist artifacts and fixed gating criteria, a prescribed alternatives section, author identity resolution, the caveat taxonomy, a plan write allowlist, reviewer link policy, bootstrap worker caps, or a private scratch path for the maintainer review bundle.",
       "rationale": "These are fixed thresholds, mandatory dispatch, state machines and prescribed artifacts. Earlier rejections of mandatory stages, rigid gates and capped re-audit with automatic residual acceptance still apply. The review bundle path is chosen by the maintainer on a single-user machine.",
       "validation": ["python3 -B -m unittest tests.curation.test_review_upstreams -v", "node scripts/validate.js"]
+    },
+    {
+      "source": "vale-ai-tells",
+      "fromCommit": "dd60c5dc0d5432f71b0113fe2003fb06d069a71f",
+      "toCommit": "dd60c5dc0d5432f71b0113fe2003fb06d069a71f",
+      "decision": "accept",
+      "disposition": "adapted",
+      "localSkills": ["humanizer"],
+      "summary": "Review the six mapped ai-tells rules at the v1.37.0 initial snapshot and adapt them as an optional suggestion-only HumanizerDeep style.",
+      "rationale": "The patterns prompt contextual review, not judgments of authorship. Local adaptations use neutral messages and narrower patterns; baseline detection and part-of-speech tagging remain imperfect. Other upstream rules and workflows are outside this review.",
+      "validation": ["python3 -B tests/humanizer/test_prose_check.py -v", "python3 -B -m unittest tests.curation.test_review_upstreams -v"]
     }
   ]
 }

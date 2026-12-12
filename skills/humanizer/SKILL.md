@@ -1,6 +1,6 @@
 ---
 name: humanizer
-description: Rewrite AI-sounding prose in the writer's voice without changing its claims. Use for inflated language, repetitive structure, stock phrases, filler, or chatbot residue.
+description: Rewrite AI-sounding prose in the writer's voice without changing its claims. Use for inflated language, repetitive structure, stock phrases, filler, chatbot residue, or a focused Vale prose review.
 ---
 
 # Humanizer
@@ -18,4 +18,6 @@ When unsure whether a rewrite loses a claim, retain the original.
 
 ## Conditional references
 
-Read [prose checks](references/prose-checks.md) when installing Vale, customizing rules, or interpreting scan output. Read only relevant sections of [the pattern catalog](references/signs-of-ai-writing.md) when a passage needs examples; read it whole for an exhaustive audit.
+For a thorough review, add `--profile deep`. For a specific audience or format, choose the relevant [prose checks](references/prose-checks.md): `clarity` for technical explanations, `docs` for guides, `instructions` for agent prompts, `international` for translation, `ux` for interface text, or `grammar` for proofreading. Treat these as suggestions, not reasons to change the writer's voice or certainty. Don't download packages during review. If a profile is missing, run the bundled checks and say which profile you skipped.
+
+Read the prose checks for setup, customization, and scan output. Read only relevant sections of [the pattern catalog](references/signs-of-ai-writing.md) when a passage needs examples; read it whole for an exhaustive audit.
