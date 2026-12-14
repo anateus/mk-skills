@@ -124,6 +124,51 @@ The new parser is significantly faster.
         self.assertEqual(report['advisory'], {'HumanizerDeep.IncompleteComparison': 1})
         self.assertEqual([f['line'] for f in report['findings']], [14])
 
+    def test_deep_noun_strings_distinguish_compounds_and_names(self):
+        source = (
+            'The database connection pool is full.\n\n'
+            'The Hudson River Valley is quiet.\n\n'
+            'The customer feedback analysis pipeline stalled.\n'
+        )
+        report = self.report(source, '--profile', 'deep')
+        self.assertEqual(report['advisory'].get('HumanizerDeep.NounString'), 1)
+        self.assertEqual([f['line'] for f in report['findings']
+                          if f['rule'] == 'HumanizerDeep.NounString'], [5])
+
+    def test_deep_individual_hedges_do_not_hide_stacked_hedges(self):
+        source = (
+            'The request may fail. The result is possibly stale. '
+            'The client could retry. The update might be delayed. '
+            'The job could potentially fail.\n'
+        )
+        report = self.report(source, '--profile', 'deep')
+        self.assertEqual(report['advisory'].get('HumanizerDeep.StackedHedges'), 1)
+        self.assertEqual([f['match'] for f in report['findings']
+                          if f['rule'] == 'HumanizerDeep.StackedHedges'], ['could potentially'])
+
+    def test_deep_named_sources_do_not_hide_vague_attributions(self):
+        source = (
+            'The National Weather Service reports that rain is likely. '
+            'A 2024 report from the Census Bureau found fewer vacancies. '
+            'Experts say the outlook is improving.\n'
+        )
+        report = self.report(source, '--profile', 'deep')
+        self.assertEqual(report['advisory'].get('HumanizerDeep.VagueAttributions'), 1)
+        self.assertEqual([f['match'] for f in report['findings']
+                          if f['rule'] == 'HumanizerDeep.VagueAttributions'], ['Experts say'])
+
+    def test_deep_tricolon_density_is_per_paragraph(self):
+        source = (
+            'The worker reads files, parses records, and writes results.\n\n'
+            'The client opens connections, sends requests, and receives replies.\n\n'
+            'The tool checks inputs, validates records, and stores results. '
+            'It reads files, parses data, and writes reports.\n'
+        )
+        report = self.report(source, '--profile', 'deep')
+        self.assertEqual(report['advisory'].get('HumanizerDeep.VerbTricolonDensity'), 1)
+        self.assertEqual([f['line'] for f in report['findings']
+                          if f['rule'] == 'HumanizerDeep.VerbTricolonDensity'], [5])
+
     def test_missing_packages_never_return_partial_results(self):
         with tempfile.TemporaryDirectory() as directory:
             result = subprocess.run(

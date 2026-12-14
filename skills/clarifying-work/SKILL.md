@@ -16,6 +16,8 @@ Reduce consequential uncertainty before choosing a solution. Scale the effort to
 
 Do not turn clarification into a generic interview or ask for facts available in the workspace.
 
+If an ambiguous description could name materially different problems, state the plausible interpretations in plain language and an observable discriminator for each. Check available evidence before asking, and ask only if a consequential choice remains. For example, "the export is slow" could mean it starts late (check time to first output) or runs slowly (check throughput after it starts). Do not build a taxonomy when the distinction does not matter.
+
 For empirical uncertainty, run the smallest reversible feasibility probe within the task's authority. Label temporary artifacts and report what the probe establishes. A feasibility question does not authorize shipping a prototype.
 
 ## Integration scan

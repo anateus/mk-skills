@@ -1537,6 +1537,171 @@
       "summary": "Review the six mapped ai-tells rules at the v1.37.0 initial snapshot and adapt them as an optional suggestion-only HumanizerDeep style.",
       "rationale": "The patterns prompt contextual review, not judgments of authorship. Local adaptations use neutral messages and narrower patterns; baseline detection and part-of-speech tagging remain imperfect. Other upstream rules and workflows are outside this review.",
       "validation": ["python3 -B tests/humanizer/test_prose_check.py -v", "python3 -B -m unittest tests.curation.test_review_upstreams -v"]
+    },
+    {
+      "source": "matt-pocock-skills",
+      "fromCommit": "abeeaf95660ba9e8b7c753eb38f441ca707a8823",
+      "toCommit": "26fa27ad68141638ee4bc87a99b37dbca79a13da",
+      "decision": "accept",
+      "disposition": "adapted",
+      "localSkills": ["designing-tests", "implementing-work", "handing-off-work"],
+      "summary": "Check a test double's behavior against an independent source, read the ticket's linked specification, and have the next worker recheck mutable state.",
+      "rationale": "An independently derived assertion can still pass against an impossible dependency response. Test design owns that distinction. A ticket summary can omit constraints, and timestamps alone don't make a handoff current.",
+      "validation": ["python3 -B -m unittest tests.curation.test_review_upstreams -v", "node --test tests/skills/structure.test.js tests/skills/activation-contracts.test.js"]
+    },
+    {
+      "source": "matt-pocock-skills",
+      "fromCommit": "abeeaf95660ba9e8b7c753eb38f441ca707a8823",
+      "toCommit": "26fa27ad68141638ee4bc87a99b37dbca79a13da",
+      "decision": "accept",
+      "disposition": "no-local-change",
+      "localSkills": ["test-driven-development", "reviewing-code", "planning-work", "learning-from-mistakes", "diagnosing-bugs", "specifying-work"],
+      "summary": "Keep test design in the skill TDD loads. Keep mixed reviews explicit and parent references conditional.",
+      "rationale": "Local reviews already separate committed, staged, unstaged and untracked changes. Prototype ownership, optional ticket headings and steering-file style references don't require new workflow steps. Diagnosis and specification mappings didn't change.",
+      "validation": ["python3 -B -m unittest tests.curation.test_review_upstreams -v", "node --test tests/skills/structure.test.js tests/skills/activation-contracts.test.js"]
+    },
+    {
+      "source": "matt-pocock-skills",
+      "fromCommit": "abeeaf95660ba9e8b7c753eb38f441ca707a8823",
+      "toCommit": "26fa27ad68141638ee4bc87a99b37dbca79a13da",
+      "decision": "reject",
+      "disposition": "rejected",
+      "localSkills": ["clarifying-work", "adversarial-refinement", "implementing-work", "reviewing-code"],
+      "summary": "Don't require exhaustive discovery, block independent questions, commit before review or include unrelated working changes in a fixed review.",
+      "rationale": "Resolve material unknowns before dependent questions. The request and repository set review scope and commit authority.",
+      "validation": ["python3 -B -m unittest tests.curation.test_review_upstreams -v", "node --test tests/skills/structure.test.js tests/skills/activation-contracts.test.js"]
+    },
+    {
+      "source": "spec-kitty",
+      "fromCommit": "f348817c4d1ca29bff6a7b34be9d1209e443a1a9",
+      "toCommit": "586aa7b2fbd38a104ba754c065d0b549f8647a21",
+      "decision": "accept",
+      "disposition": "no-local-change",
+      "localSkills": ["specifying-work", "planning-work", "implementing-work", "reviewing-code", "verifying-work"],
+      "summary": "Retain the core loader mappings separately from the open-packs guidance.",
+      "rationale": "The mapped paths are unchanged. The mission repositories still resolve layered pack content. The built-in source pins a79c36318b7a506ca2ab26d74705c5e3e406004f on a different history from the reviewed open-packs head, so that head does not establish core runtime behavior.",
+      "validation": ["python3 -B -m unittest tests.curation.test_review_upstreams -v", "node --test tests/skills/structure.test.js tests/skills/activation-contracts.test.js"]
+    },
+    {
+      "source": "spec-kitty-open-packs",
+      "fromCommit": "7912c20a01ea7395bf00e9032b5b9f10cfbafb4b",
+      "toCommit": "f3349a75a4c345549d981d55514cd5baa2a82f6c",
+      "decision": "accept",
+      "disposition": "adapted",
+      "localSkills": ["planning-work"],
+      "summary": "Show how to prove one owner's output reaches the next owner through the real entry point before expanding dependent work.",
+      "rationale": "The planning and task prompts now refer to vertical-skeleton-first. A concrete example adds precision to the existing vertical slice rule without blocking independent work or requiring a matrix or time limit.",
+      "validation": ["python3 -B -m unittest tests.curation.test_review_upstreams -v", "node --test tests/skills/structure.test.js tests/skills/activation-contracts.test.js"]
+    },
+    {
+      "source": "spec-kitty-open-packs",
+      "fromCommit": "7912c20a01ea7395bf00e9032b5b9f10cfbafb4b",
+      "toCommit": "f3349a75a4c345549d981d55514cd5baa2a82f6c",
+      "decision": "accept",
+      "disposition": "no-local-change",
+      "localSkills": ["specifying-work", "reviewing-code", "verifying-work", "implementing-work"],
+      "summary": "Retain the valid and violating cases for policy checks and the requirement to demonstrate a test can detect failure.",
+      "rationale": "Consumer checks and positive controls already cover these cases. The mission type and three tactics changed serialization only. The squad procedure moved its anti-patterns out of line, not a reason to drop coverage or first-hand verification.",
+      "validation": ["python3 -B -m unittest tests.curation.test_review_upstreams -v", "node --test tests/skills/structure.test.js tests/skills/activation-contracts.test.js"]
+    },
+    {
+      "source": "superpowers",
+      "fromCommit": "22f0b463e7a5e579904dd6211a520321035526f7",
+      "toCommit": "522986dabe61efd8bee711a6ffe30df679cf6195",
+      "decision": "accept",
+      "disposition": "adapted",
+      "localSkills": ["implementing-work"],
+      "summary": "Carry shared constraints into delegated tasks, keep closing checks with the coordinator and protect work when using isolated checkouts.",
+      "rationale": "A brief can omit plan-wide requirements. A new checkout can start on another revision, and a clean status can hide ignored work that cleanup would remove.",
+      "validation": ["python3 -B -m unittest tests.curation.test_review_upstreams -v", "node --test tests/skills/structure.test.js tests/skills/activation-contracts.test.js"]
+    },
+    {
+      "source": "superpowers",
+      "fromCommit": "22f0b463e7a5e579904dd6211a520321035526f7",
+      "toCommit": "522986dabe61efd8bee711a6ffe30df679cf6195",
+      "decision": "accept",
+      "disposition": "no-local-change",
+      "localSkills": ["clarifying-work", "adversarial-refinement", "planning-work", "reviewing-code", "diagnosing-bugs", "test-driven-development", "handling-review-feedback", "verifying-work"],
+      "summary": "Keep risk-based clarification, optional delegation and proportional reviews.",
+      "rationale": "Local workflows already handle clear requests without an interview. The debugging example fixes and changes to upstream plan extraction, review packaging and logging don't change local interfaces. TDD, feedback and verification mappings are unchanged.",
+      "validation": ["python3 -B -m unittest tests.curation.test_review_upstreams -v", "node --test tests/skills/structure.test.js tests/skills/activation-contracts.test.js"]
+    },
+    {
+      "source": "superpowers",
+      "fromCommit": "22f0b463e7a5e579904dd6211a520321035526f7",
+      "toCommit": "522986dabe61efd8bee711a6ffe30df679cf6195",
+      "decision": "reject",
+      "disposition": "rejected",
+      "localSkills": ["implementing-work", "clarifying-work", "planning-work", "reviewing-code"],
+      "summary": "Don't automate branch creation, fast-forwarding, commits or cleanup, or adopt the visual companion and mandatory workspace helpers.",
+      "rationale": "Those steps assume host capabilities and permissions. File count alone can't determine risk or establish which artifacts are safe to delete.",
+      "validation": ["python3 -B -m unittest tests.curation.test_review_upstreams -v", "node --test tests/skills/structure.test.js tests/skills/activation-contracts.test.js"]
+    },
+    {
+      "source": "cursor-plugins",
+      "fromCommit": "7a583913eb1b8d1a0ee76753d1a2cf072e7b54f9",
+      "toCommit": "c6a1d764ee9eb0308ee099e17c04e566c76128b9",
+      "decision": "accept",
+      "disposition": "adapted",
+      "localSkills": ["clarifying-work", "curating-skills"],
+      "summary": "Adapt the distinction between plausible problems from reframe, and the enforcement and contamination checks from no-prose and its evaluation playbook.",
+      "rationale": "A concrete observation can resolve ambiguity without a vocabulary lesson. Before removing instructions, check the replacement against a violation and exclude runs exposed to another condition. Don't automatically prune safeguards, prescribe vendors or require a fixed number of runs.",
+      "validation": ["python3 -B -m unittest tests.curation.test_review_upstreams -v", "node --test tests/skills/structure.test.js tests/skills/activation-contracts.test.js"]
+    },
+    {
+      "source": "cursor-plugins",
+      "fromCommit": "7a583913eb1b8d1a0ee76753d1a2cf072e7b54f9",
+      "toCommit": "c6a1d764ee9eb0308ee099e17c04e566c76128b9",
+      "decision": "accept",
+      "disposition": "no-local-change",
+      "localSkills": ["verifying-work", "diagnosing-bugs", "reviewing-code", "implementing-work", "handling-review-feedback", "learning-from-mistakes", "personal-writing-style", "planning-work", "specifying-work", "handing-off-work", "analyzing-codebase", "building-verification-harnesses"],
+      "summary": "Retain the existing Cursor mappings and workflows.",
+      "rationale": "The previously mapped files did not change. The marketplace and plugin manifests still point to the reviewed skill and agent directories. The new Pstack procedures are reviewed separately above.",
+      "validation": ["python3 -B -m unittest tests.curation.test_review_upstreams -v", "node --test tests/skills/structure.test.js tests/skills/activation-contracts.test.js"]
+    },
+    {
+      "source": "vale-ai-tells",
+      "fromCommit": "dd60c5dc0d5432f71b0113fe2003fb06d069a71f",
+      "toCommit": "51f646e366ba7c9dcb078ebeae345b7ff353eb3b",
+      "decision": "accept",
+      "disposition": "adapted",
+      "localSkills": ["humanizer"],
+      "summary": "Track tests beside the six unchanged rule sources. Add local controls for compounds, proper names, single hedges, specific attribution and lists in separate paragraphs.",
+      "rationale": "The upstream fixtures distinguish deliberate prose from clusters that warrant review. Test the local advisory report with original examples rather than importing upstream messages, severity or a new Vale version requirement.",
+      "validation": ["python3 -B -m unittest tests.curation.test_review_upstreams -v", "node --test tests/skills/structure.test.js tests/skills/activation-contracts.test.js", "python3 -B tests/humanizer/test_prose_check.py -v"]
+    },
+    {
+      "source": "elephant-goldfish-model",
+      "fromCommit": "7d1b721e51448518cc9b0336465041230200dd10",
+      "toCommit": "0ea9ff6db731676878ede3385cf99a2e4fdf0c16",
+      "decision": "accept",
+      "disposition": "adapted",
+      "localSkills": ["analyzing-codebase", "planning-work"],
+      "summary": "Require a decision record for intentional drift and prioritize discrepancies by their consequences. Refresh the catalog's source-only bootstrap, review, standalone and drift behavior.",
+      "rationale": "A missing feature, a documented choice and an unexplained difference call for different advice. A recorded choice explains history without making it permanent.",
+      "validation": ["python3 -B -m unittest tests.curation.test_review_upstreams -v", "node --test tests/skills/structure.test.js tests/skills/activation-contracts.test.js"]
+    },
+    {
+      "source": "elephant-goldfish-model",
+      "fromCommit": "7d1b721e51448518cc9b0336465041230200dd10",
+      "toCommit": "0ea9ff6db731676878ede3385cf99a2e4fdf0c16",
+      "decision": "accept",
+      "disposition": "no-local-change",
+      "localSkills": ["reviewing-code", "specifying-work", "curating-skills", "handling-review-feedback", "adversarial-refinement", "clarifying-work"],
+      "summary": "Retain explicit review scope, checkable citations, missing coverage and disclosure when a fresh reader isn't available.",
+      "rationale": "Shared execution instructions now carry part of the bootstrap and review guidance. Standalone reviews already use the requested comparison. Moved instructions, scenario updates, logos and host preflight do not require local orchestration changes.",
+      "validation": ["python3 -B -m unittest tests.curation.test_review_upstreams -v", "node --test tests/skills/structure.test.js tests/skills/activation-contracts.test.js"]
+    },
+    {
+      "source": "elephant-goldfish-model",
+      "fromCommit": "7d1b721e51448518cc9b0336465041230200dd10",
+      "toCommit": "0ea9ff6db731676878ede3385cf99a2e4fdf0c16",
+      "decision": "reject",
+      "disposition": "rejected",
+      "localSkills": ["analyzing-codebase", "reviewing-code", "planning-work"],
+      "summary": "Don't import fixed worker or retry limits, mandatory host preflights, automatic residual acceptance, or a blanket ban on execution in authorized analysis.",
+      "rationale": "Read-only discovery doesn't authorize arbitrary code execution. Other modes may require a scoped run. Keep upstream commands and gates separate from local authority and verification.",
+      "validation": ["python3 -B -m unittest tests.curation.test_review_upstreams -v", "node --test tests/skills/structure.test.js tests/skills/activation-contracts.test.js"]
     }
   ]
 }

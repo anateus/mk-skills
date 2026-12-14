@@ -5,11 +5,11 @@ description: Compare configured upstream skill changes against recorded revision
 
 # Curating Skills
 
-Treat upstreams as read-only inputs to a conceptual merge. This is an mk-skills maintainer workflow: it requires a checked-out mk-skills source repository and deliberate network access. Ordinary installed skills remain self-contained and offline.
+Review upstream ideas without modifying their repositories. This maintainer workflow requires a mk-skills checkout and network access. Installed skills run offline.
 
 ## Produce the review bundle
 
-Discover and verify the target repository first. `git rev-parse --show-toplevel` must succeed, and `$REPO_ROOT/.codex-plugin/plugin.json` must have `name` equal to `mk-skills`; otherwise stop clearly. Then run the bundled script from its skill base, not relative to the current directory:
+Stop unless `git rev-parse --show-toplevel` succeeds and `$REPO_ROOT/.codex-plugin/plugin.json` names `mk-skills`. Run the bundled script from its skill base:
 
 ```bash
 REPO_ROOT="$(git rev-parse --show-toplevel)"
@@ -33,9 +33,9 @@ Read `$REPO_ROOT/config/curation-decisions.json` before deciding. Identify the u
 For a new source, inspect the initial snapshot and record equal `fromCommit` and `toCommit` values with explicit scope; an empty delta is not a review. When content moves across repositories, retain the original provenance and record the successor separately at its traced revision, with old-to-current path coverage.
 
 Validate affected local skills and their contract tests after adaptations. Confirm attribution remains accurate. Advance `reviewedCommit` only after every relevant change has a recorded decision and validation is complete. Pin the exact reviewed head from the bundle.
-When a reviewed decision changes a source or local workflow represented in the pipeline catalog, update its canonical source at `$REPO_ROOT/skills/planning-work/references/pipeline-catalog.md`. This skill requires a checked-out mk-skills source repository; do not depend on a sibling installed skill. Verify source paths and reviewed pins, distinguish upstream-described behavior from local adaptations/rejections, and refresh inputs, outputs, applicability, gates, ordering, and failure notes in the same change.
+If a decision affects a cataloged source or workflow, update `$REPO_ROOT/skills/planning-work/references/pipeline-catalog.md` in the same change. Use the checkout, not a sibling installation. Verify paths and pins. Separate upstream behavior from local decisions. Refresh inputs, outputs, applicability, gates, order and failure handling.
 
-Prefer distinct triggers and conditional references over repeated instructions. Test proposed removals on realistic requests in fresh sessions, withholding the intended answer and rubric. Static wording checks do not establish equivalent behavior.
+Prefer distinct triggers and conditional references over repeated instructions. Before replacing guidance with an executable check, prove the check runs and catches a real violation. Keep safeguards it doesn't enforce. Test proposed removals on realistic requests in fresh sessions, withholding the intended answer and rubric. Exclude runs that saw the other version or its results. Static wording checks do not establish equivalent behavior.
 
 ## Safety boundary
 

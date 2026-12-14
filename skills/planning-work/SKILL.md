@@ -9,7 +9,7 @@ Build a route from current behavior to verified behavior. Link the originating s
 
 ## Plan vertical slices
 
-Prefer narrow vertical tracer-bullet slices that deliver an observable thread through the system. Each slice should leave the workspace coherent and make the next uncertainty cheaper.
+Prefer thin vertical slices that demonstrate observable behavior, leave the workspace coherent and reduce uncertainty.
 
 Specify the next executable slice precisely. For later slices, record outcomes and dependencies, adding exact edits when their interfaces are known:
 
@@ -19,7 +19,7 @@ Specify the next executable slice precisely. For later slices, record outcomes a
 - expected outputs, including behavior and durable artifacts;
 - verification that demonstrates the outcome with a specific command or inspection.
 
-Put discovery or contract-proving slices before work that depends on their result. Call out coordination points, shared files, migrations, rollout concerns, and rollback needs only when applicable. Keep tests beside the behavior they establish rather than in a final testing phase.
+Prove contracts before dependent work. If one team writes events and another consumes them, send one event through the real entry point and verify the downstream effect before expanding either side. Keep tests with each slice. Note shared files, coordination, migrations, rollout and rollback where relevant.
 
 Use a small reversible probe for empirical feasibility questions. For broad compatibility changes, consider expand, migrate, then contract stages so consumers can move without a flag day.
 
@@ -27,7 +27,7 @@ When a consequential change establishes new module, type, or ownership boundarie
 
 ## Executable topology
 
-Define boundaries a reader can execute from the recorded inputs, outputs, and verification. Plans remain executable inline. Optional peer agents can handle independent slices with distinct ownership when coordination pays off; dispatch still follows user or repository authority and peer results need primary verification.
+Plans can stay inline. Give each slice executable inputs, outputs and checks. Delegate independent slices with distinct owners when authorized and worthwhile. Verify peer results directly.
 When the request asks for a reusable pipeline, coordination across workstreams, or possible agent delegation, you MUST read the [pipeline catalog](references/pipeline-catalog.md) before recommending a sequence or dispatch. Select only applicable steps; catalog entries do not make stages mandatory.
 
 Tracker publication, commits, branches, and worktrees belong to repository or user policy, not the core plan format.
@@ -36,7 +36,7 @@ When sequencing, dependency, rollout, or rollback assumptions are materially unc
 
 ## Plan artifacts are shipped artifacts
 
-Code blocks, queries, and commands embedded in the plan get executed verbatim by whoever runs the slice. Review them as code: check interpolations and correlation scope, and re-derive embedded numbers, queries, and snippets after any design change. Fix the block itself, not only the surrounding prose.
+Treat code blocks, queries and commands as executable. Check interpolation and correlation scope. After design changes, rederive numbers and update the snippets themselves, not just the prose.
 
 ## Final check
 

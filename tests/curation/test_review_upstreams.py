@@ -247,12 +247,16 @@ class ReviewUpstreamsTests(unittest.TestCase):
         )
         for mapping in open_packs["mappings"]:
             for path in mapping["upstreamPaths"]:
-                self.assertTrue(path.startswith("packs/foundation/"), path)
+                self.assertTrue(path.startswith("packs/foundation/") or (
+                    mapping["localSkill"] == "planning-work" and
+                    path == "packs/planning-analysis/tactics/analysis/vertical-skeleton-first.tactic.yaml"
+                ), path)
         cursor = sources["cursor-plugins"]
         self.assertEqual("https://github.com/cursor/plugins", cursor["url"])
         self.assertEqual("main", cursor["branch"])
         self.assertEqual(
             {
+                "clarifying-work", "curating-skills",
                 "verifying-work", "diagnosing-bugs", "reviewing-code",
                 "implementing-work", "handling-review-feedback",
                 "learning-from-mistakes", "personal-writing-style",
@@ -287,7 +291,10 @@ class ReviewUpstreamsTests(unittest.TestCase):
         self.assertEqual("https://github.com/tbhb/vale-ai-tells", deep["url"])
         self.assertEqual("main", deep["branch"])
         self.assertEqual(["humanizer"], [m["localSkill"] for m in deep["mappings"]])
-        names = {Path(path).stem for path in deep["mappings"][0]["upstreamPaths"]}
+        paths = deep["mappings"][0]["upstreamPaths"]
+        names = {Path(path).stem for path in paths if path.startswith("styles/ai-tells/")}
+        self.assertEqual(set(paths), {f"{folder}/ai-tells/{name}{suffix}" for name in names
+                                     for folder, suffix in (("styles", ".yml"), ("tests", ".test.yml"))})
         style = ROOT / "skills/humanizer/styles/HumanizerDeep"
         self.assertEqual(names, {path.stem for path in style.glob("*.yml")})
         self.assertIn("Copyright (c) 2025-2026 Tony Burns", (style / "LICENSE").read_text())

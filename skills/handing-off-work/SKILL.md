@@ -17,7 +17,7 @@ Write to an appropriate temporary location. Include what the next worker needs f
 - **Blockers:** missing authority, information, access, failing checks, or unresolved decisions.
 - **Suggested skills:** only workflows likely to help with the next actions.
 
-Link to durable specifications, plans, issues, commits, diffs, logs, and source paths. Avoid duplicating their contents. Use stable identifiers and record whether referenced working-tree state is uncommitted or may move.
+Link to durable specifications, plans, issues, commits, diffs, logs, and source paths. Avoid duplicating their contents. Use stable identifiers and record whether referenced working-tree state is uncommitted or may move. Direct the receiver to recheck mutable state before relying on it.
 
 ## Safety and accuracy
 

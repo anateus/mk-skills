@@ -11,6 +11,7 @@ Name the plausible wrong implementation the test should catch. Then choose a sea
 
 - Start with the consumer and what it relies on. Prefer the narrowest public seam that observes the consequence: an API response, command result, rendered output, persisted state, or integration boundary. For a consequential choice, say what the seam catches and what it misses.
 - Test through the real path at the boundary that could be broken. Avoid private calls, snapshots without meaningful assertions, or mocks that restate what the implementation does. Assert an interaction when the interaction itself is the contract. The test should survive harmless internal refactoring.
+- Ground a boundary double's returns, exceptions, and writes in independent evidence, such as the dependency's contract or observed behavior. Do not invent them from what the test needs to pass; note any unverified assumptions.
 - Decide whether a seam is useful based on behavior, not file type. Configuration can change routing, permissions, initialization, exposure, or persisted state. Where relevant, observe rendered defaults, supported overrides, and committed environment inputs. For agent instructions, use realistic requests to observe behavior; wording checks establish only structural contracts.
 
 ## Make the wrong outcome visible

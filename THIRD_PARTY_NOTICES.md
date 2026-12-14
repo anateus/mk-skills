@@ -104,7 +104,7 @@ SOFTWARE.
 
 Source: https://github.com/tbhb/vale-ai-tells
 
-The optional HumanizerDeep style adapts six rules from v1.37.0, commit `dd60c5dc0d5432f71b0113fe2003fb06d069a71f`. The original MIT license is bundled at `skills/humanizer/styles/HumanizerDeep/LICENSE`.
+The optional HumanizerDeep style adapts six rules from v1.37.0, commit `dd60c5dc0d5432f71b0113fe2003fb06d069a71f`. The original MIT license is bundled at `skills/humanizer/styles/HumanizerDeep/LICENSE`. We also track the upstream test cases for those rules to check when ordinary prose should pass.
 
 MIT License
 
@@ -172,7 +172,7 @@ SOFTWARE.
 
 Source: https://github.com/cursor/plugins
 
-The reviewed scope is the selected `pstack/skills` review, review-scaling, feedback-triage, architecture, and verification-harness procedures. `pstack/LICENSE` supplies the notice below. The individually installable `building-verification-harnesses` skill retains a copy of that license.
+The reviewed scope includes selected `pstack/skills` procedures for review, feedback triage, architecture, verification harnesses, clarifying ambiguous requests and evaluating instruction changes. `pstack/LICENSE` supplies the notice below. The individually installable `building-verification-harnesses` skill retains a copy of that license.
 
 MIT License
 

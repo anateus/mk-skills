@@ -35,6 +35,8 @@ To evaluate an installed plugin, pass `--plugin /path/to/plugin-root`. The runne
 
 Grade the response and actual artifacts against the withheld rubric. Record false activations, unnecessary questions, reference reads, semantic preservation, elapsed time, and token usage when the trace exposes it. Read commands and their results before counting a reference as loaded; a path merely mentioned in an answer is insufficient. Missing traces leave activation unknown. Repeat variable or failed cases in fresh sessions. Compare the same inputs, host, profile, and model before generalizing instruction removal results.
 
+When testing whether to remove guidance, decide what would justify removal before seeing results. Keep the tasks and environment fixed and vary only that guidance. Check traces for reads of another version through Git history, sibling checkouts, or prior runs. Report contaminated runs separately and exclude them from the comparison. Grade observable outcomes first. If judgment matters, hide version labels and identifying metadata, then swap the order of paired outputs to see whether the preference holds. A tie on tasks that never exercise the rule doesn't justify removing it.
+
 Give graders relevant tool receipts before asking them to judge completed actions. Compute mechanical quantities such as word counts directly. Include planted failures and valid conditional answers to check the grader, score support separately from usefulness, and preserve original grades alongside review corrections. The [evidence discipline study](../reviews/2026-09-10-evidence-discipline-results.md) records why these checks matter.
 
 ## Consumer review regressions
