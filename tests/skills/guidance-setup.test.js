@@ -73,3 +73,112 @@ test('setup appends selected guidance without changing existing local instructio
   run(target, '--apply');
   assert.equal(fs.readFileSync(target, 'utf8'), `${local.trimEnd()}\n\n${begin}\n${guidance}\n${end}\n`);
 });
+
+const ruleNames = [
+  'reframe', 'project-evidence', 'sampling', 'verification',
+  'prose', 'delegation', 'data-search', 'tracking',
+];
+const rules = Array.from(guidance.matchAll(/<important if="[^"]+">[\s\S]*?<\/important>/g), (match) => match[0]);
+
+function expectedBlock(excluded = []) {
+  const selected = new Set(excluded);
+  const preference = selected.size
+    ? `<!-- mk-skills:exclude=${ruleNames.filter((name) => selected.has(name)).join(',')} -->\n`
+    : '';
+  return `${begin}\n${preference}${rules.filter((_, index) => !selected.has(ruleNames[index])).join('\n\n')}${selected.size === ruleNames.length ? '' : '\n'}${end}`;
+}
+
+function rawRun(...args) {
+  return spawnSync('python3', [helper, ...args], { encoding: 'utf8' });
+}
+
+test('exclusions preview exactly what apply writes, persist per target, replace and clear', (t) => {
+  const target = temporaryTarget(t);
+  const other = path.join(path.dirname(target), 'CLAUDE.md');
+  const before = '# Personal instructions\n\nKeep my prefix.\n\n';
+  const after = '\n\n## Personal notes\n\nKeep my suffix.\n';
+  const original = `${before}${begin}\nOld managed text.\n${end}${after}`;
+  fs.writeFileSync(target, original);
+  fs.writeFileSync(other, '# Other target\n');
+
+  const flags = ['--exclude', 'tracking', '--exclude', 'sampling', '--exclude', 'tracking'];
+  const preview = run(target, ...flags);
+  assert.equal(fs.readFileSync(target, 'utf8'), original);
+  assert.equal(fs.existsSync(`${target}.bak`), false);
+  const applied = run(target, ...flags, '--apply');
+  const previewDiff = preview.split('\nDry-run only.')[0];
+  assert.ok(applied.startsWith(`${previewDiff}\n`), 'preview diff matches the applied diff');
+  const selected = `${before}${expectedBlock(['sampling', 'tracking'])}${after}`;
+  assert.equal(fs.readFileSync(target, 'utf8'), selected);
+  assert.equal(fs.readFileSync(`${target}.bak`, 'utf8'), original);
+
+  run(other, '--apply');
+  assert.equal(fs.readFileSync(other, 'utf8'), `# Other target\n\n${expectedBlock()}\n`);
+  const drifted = selected.replace(rules[0], 'Manual managed-content drift.');
+  fs.writeFileSync(target, drifted);
+  run(target, '--apply');
+  assert.equal(fs.readFileSync(target, 'utf8'), selected);
+  assert.equal(fs.readFileSync(`${target}.bak`, 'utf8'), drifted);
+  assert.match(run(target, '--apply'), /up to date/);
+
+  run(target, '--exclude', 'prose', '--apply');
+  assert.equal(fs.readFileSync(target, 'utf8'), `${before}${expectedBlock(['prose'])}${after}`);
+  assert.equal(fs.readFileSync(`${target}.bak`, 'utf8'), selected);
+  run(target, '--clear-exclusions', '--apply');
+  assert.equal(fs.readFileSync(target, 'utf8'), `${before}${expectedBlock()}${after}`);
+  assert.equal(fs.readFileSync(other, 'utf8'), `# Other target\n\n${expectedBlock()}\n`);
+});
+
+test('a filtered refresh preserves local CRLF text and whitespace', (t) => {
+  const target = temporaryTarget(t);
+  const prefix = 'Personal notes.  \r\n\r\n';
+  const suffix = '\r\n\r\nKeep this local rule.  ';
+  const filtered = expectedBlock(['prose']).replaceAll('\n', '\r\n');
+  fs.writeFileSync(target, `${prefix}${begin}\r\nOld.\r\n${end}${suffix}`);
+  run(target, '--exclude', 'prose', '--apply');
+  assert.equal(fs.readFileSync(target, 'utf8'), `${prefix}${filtered}${suffix}`);
+  assert.match(run(target, '--apply'), /up to date/);
+});
+
+test('all rules can be excluded and saved for subsequent runs', (t) => {
+  const target = temporaryTarget(t);
+  fs.writeFileSync(target, 'Personal.\n');
+  run(target, ...ruleNames.flatMap((name) => ['--exclude', name]), '--apply');
+  const expected = `Personal.\n\n${expectedBlock(ruleNames)}\n`;
+  assert.equal(fs.readFileSync(target, 'utf8'), expected);
+  assert.match(run(target, '--apply'), /up to date/);
+  assert.equal(fs.readFileSync(target, 'utf8'), expected);
+});
+
+test('invalid exclusions, stored preferences and managed markers never write or back up', (t) => {
+  const target = temporaryTarget(t);
+  const backup = `${target}.bak`;
+  const valid = `${begin}\n${guidance}\n${end}\n`;
+  const invalidCases = [
+    [valid, ['--exclude', 'not-a-rule']],
+    [valid, ['--exclude', 'sampling', '--clear-exclusions']],
+    [`${begin}\n<!-- mk-skills:exclude=unknown -->\n${guidance}\n${end}\n`, []],
+    [`${begin}\n<!-- mk-skills:exclude=unknown -->\n${guidance}\n${end}\n`, ['--clear-exclusions']],
+    [`${begin}\n<!-- mk-skills:exclude=unknown -->\n${guidance}\n${end}\n`, ['--exclude', 'sampling']],
+    [`${begin}\n<!-- mk-skills:exclude=sampling, -->\n${guidance}\n${end}\n`, []],
+    [`${begin}\n<!-- mk-skills:exclude=sampling, sampling -->\n${guidance}\n${end}\n`, []],
+    [`${begin}\n<!-- mk-skills:exclude=sampling -->\n<!-- mk-skills:exclude=prose -->\n${guidance}\n${end}\n`, []],
+    [`${begin}\n${guidance}\n`, []],
+    [`${guidance}\n${end}\n`, []],
+    [`${end}\n${guidance}\n${begin}\n`, []],
+    [`${valid}${valid}`, []],
+  ];
+  for (const [content, flags] of invalidCases) {
+    fs.writeFileSync(target, content);
+    fs.writeFileSync(backup, 'Existing backup must survive.\n');
+    for (const apply of [[], ['--apply']]) {
+      const result = rawRun('--target', target, ...flags, ...apply);
+      assert.notEqual(result.status, 0, `accepted invalid input: ${JSON.stringify(flags)} ${content.slice(0, 120)}`);
+      assert.equal(fs.readFileSync(target, 'utf8'), content);
+      assert.equal(fs.readFileSync(backup, 'utf8'), 'Existing backup must survive.\n');
+    }
+  }
+  for (const flags of [['--exclude', 'sampling'], ['--clear-exclusions']]) {
+    assert.notEqual(rawRun(...flags).status, 0, 'exclusion options require a target');
+  }
+});
