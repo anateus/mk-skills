@@ -12,6 +12,10 @@ Build a concrete model of the system under test. This model drives which propert
 
 Use `data-spelunking` when repository size or generated output makes a whole-corpus read unsafe. Locate first, then read narrow symbol and line windows. A dependency manifest or architecture document is a lead; imports and runtime registration establish current use.
 
+Bound each research question to a behavior, relevant paths, and evidence needed to answer it. When a proposed solution could bias discovery, ask about the current behavior instead, while retaining scope, safety, and other constraints. For example, instead of "Where should we add a queue to keep exports responsive?", ask "How do exports run today, and what limits their responsiveness under the existing access controls?" Give researchers the neutral question without the preferred solution when helpful. Revisit the proposal and alternatives after the evidence is in.
+
+Trace the implementation and relevant tests for each material claim. Distinguish what test code asserts from tests actually executed, and state unexamined paths or unanswered questions rather than treating them as absent behavior.
+
 ## Independent attention lenses
 
 Make explicit passes through the codebase with these lenses. A lens may yield little; record why rather than inventing findings.
@@ -29,7 +33,7 @@ Make explicit passes through the codebase with these lenses. A lens may yield li
 11. **Unproven assumptions:** swallowed errors, "impossible" branches, undocumented ordering, time, capacity, or availability assumptions.
 12. **Wildcard:** surprising or cross-cutting behavior outside the other lenses.
 
-Treat lenses 1 through 11 as fresh examinations. Run wildcard last with awareness of covered territory. When authorized parallel agents are available, lenses may be assigned independently; give each agent the scope, source boundaries, external references, narrow-reading discipline, and a findings-file path. Otherwise run the same lenses sequentially.
+Treat lenses 1 through 11 as fresh examinations. Run wildcard last with awareness of covered territory. When authorized parallel agents are available, lenses may be assigned independently; give each agent the scope, source boundaries, external references, narrow-reading discipline, and an output location when needed. Otherwise run the same lenses sequentially.
 
 ## High-value seams
 
@@ -43,4 +47,4 @@ Architecture docs reveal intended design, issues and incidents suggest weaknesse
 
 ## Output
 
-Write `docs/code-analysis/system-analysis.md` with provenance from [workspace and provenance](workspace.md). Separate observed behavior, claimed intent, hypotheses, assumptions, and open questions.
+When a durable analysis is needed, use `docs/code-analysis/system-analysis.md` and provenance from [workspace and provenance](workspace.md), unless the user chooses another location. Lead substantial research writeups with an accurate compact map of the relevant components and flows, showing why they matter. Follow it with claim-led headings and prose that separates observed behavior, claimed intent, hypotheses, assumptions, and open questions. Cite the evidence and distinguish tests read from tests executed.

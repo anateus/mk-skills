@@ -1,6 +1,6 @@
 ---
 name: implementing-work
-description: Implement clear or approved changes as coherent, verified slices. Use when asked to add, build, change, or fix behavior from a request, plan, specification, or feedback, or to prepare or tidy an authored PR for review.
+description: Implement and verify approved changes, or draft a PR description. Use for building, fixing or changing behavior from a request, ticket, plan or feedback, and for writing, updating or preparing an authored pull request for review, even when no code edits are requested.
 ---
 
 # Implementing Work
@@ -27,7 +27,7 @@ When several slices need the same runner or resource lifecycle, reuse a tested h
 
 ## Author-side PR preparation
 
-For an authored PR, use [PR preparation](references/pr-preparation.md), not reviewer-side finding capture. A request to tidy a PR doesn't authorize pushing, posting, rebasing, merging or rewriting history.
+Before drafting a PR description, even in chat, read [PR preparation](references/pr-preparation.md). Start with the change, a compact view of the affected paths and any merge blocker. Use natural prose for the details. Keep inline review comments separate. Drafting or tidying doesn't authorize pushing, posting, rebasing, merging or rewriting history.
 
 ## Ownership boundary
 

@@ -22,6 +22,17 @@ Use this catalog when a user asks for a workflow, or when coordinating several a
 | Verify before completion claim (required gate) | Changed behavior + claims to make → direct evidence and bounded handoff | Before claiming correct/complete/passing/clean, map each claim to fresh evidence. Run relevant commands when verification is requested or required by the task; inspect artifacts when that directly proves their property. | A failed/unavailable check narrows the claim; report exact gap. Evidence is stale after relevant inputs/code/config/environment change. | Local REQUIRED when making completion/readiness claims; skill `verifying-work`; repo source `skills/verifying-work/SKILL.md`, §§Verification gate, Sweep integrity. |
 | Hand off (conditional) | Current state + dated evidence + remaining work → resumable handoff | When work changes hands, identify what the recipient should recheck before relying on it. | Distinguish unfinished work from an external gate. Don't present a past observation as current approval. | Local `handing-off-work`, §Build the handoff. |
 
+## HumanLayer adaptations
+
+Source: `humanlayer/skills`, MIT, reviewed at `4d69d20f6e9b57b4fcf0d501ccfb1be961f0f329`. The `plugins/` paths in `config/sources.yaml` are upstream references, not runtime dependencies.
+
+| When | Upstream idea | Local sequence and stop conditions |
+|---|---|---|
+| A proposed solution could bias discovery | RPI separates research questions, research and design. | `clarifying-work` and `analyzing-codebase` ask what happens today, verify evidence, then compare options. Keep unknowns visible. No mandatory artifact chain. |
+| A substantial document, plan or PR needs a quick read | `show-me`, `visual-pr` and RPI use structural views and distinguish automated from manual checks. | Show the change and risks up top, then explain decisions and evidence below. See `planning-work/references/visual-overview.md` and `implementing-work/references/pr-preparation.md`. Unconfirmed human checks stay pending. No automatic publishing or fixed PR layout. |
+| A proposed type change narrows valid inputs | `narrow-react-prop-types` starts from live callers. | `reviewing-code` checks production paths and supported external contracts before treating a fixture as the outlier. Unknown compatibility stays open. |
+| Recurring maintenance needs bounded automation | `design-control-loop` measures a gap, selects work, acts and remeasures. | `designing-control-loops` defines the target and limits, proves each step locally, then considers scheduling only with authority. Stop on unreliable signals, stalled progress, unsafe changes or exhausted review capacity. No bundled CI runner or automatic writes. |
+
 ## Instruction audits (on request)
 
 Use `auditing-instructions` for rules that agents receive, not for ordinary prose edits or an upstream refresh. Trace loading and precedence before recommending a change. Keep a rule until a proposed replacement catches a violation and accepts a legitimate case on the relevant path. For uncertain removals, `references/blind-comparison.md` describes how to compare behavior without revealing the versions to graders. Missing evidence or a safety regression means retain the rule. The report doesn't authorize edits.

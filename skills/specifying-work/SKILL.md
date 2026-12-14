@@ -5,11 +5,11 @@ description: Write a behavior contract from agreed intent and repository evidenc
 
 # Specifying Work
 
-Synthesize established intent and repository evidence into a contract. Do not replay the conversation or restart discovery as an interview.
+Turn agreed intent and evidence into a contract without replaying discovery.
 
 ## Specification shape
 
-Cover the following in the smallest useful specification. These are coverage checks, not required headings:
+Open substantial specs with the decision and a compact view of affected paths or cases. Distinguish current from proposed behavior. Explain details below. Cover these points without requiring headings:
 
 - **Problem:** who or what is affected, and why the current state is insufficient.
 - **Behavior:** externally observable outcomes, including important failure behavior.

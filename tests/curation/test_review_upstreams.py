@@ -221,6 +221,7 @@ class ReviewUpstreamsTests(unittest.TestCase):
             "cursor-plugins",
             "elephant-goldfish-model",
             "vale-ai-tells",
+            "humanlayer-skills",
         }
         expected_licenses = {
             "matt-pocock-skills": "MIT",
@@ -232,6 +233,7 @@ class ReviewUpstreamsTests(unittest.TestCase):
             "cursor-plugins": "MIT",
             "elephant-goldfish-model": "Apache-2.0",
             "vale-ai-tells": "MIT",
+            "humanlayer-skills": "MIT",
         }
         sources = {source["name"]: source for source in manifest["sources"]}
         self.assertEqual(expected, set(sources))
@@ -366,6 +368,9 @@ class ReviewUpstreamsTests(unittest.TestCase):
         harness_license = (ROOT / "skills/building-verification-harnesses/LICENSE").read_text()
         self.assertIn("Copyright (c) 2026 Lauren Tan", harness_license)
         self.assertIn("MIT License", harness_license)
+        loop_license = (ROOT / "skills/designing-control-loops/LICENSE").read_text()
+        self.assertIn("Copyright (c) 2026 HumanLayer", loop_license)
+        self.assertIn(loop_license.strip(), notices)
 
         ledger = json.loads((ROOT / "config" / "curation-decisions.json").read_text())
         self.assertEqual(1, ledger["version"])

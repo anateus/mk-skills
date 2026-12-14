@@ -34,6 +34,8 @@ Question casts, permissive object shapes, unnecessary optionality, and silent de
 
 Untrusted input legitimately starts as unknown, optional fields can be part of the contract, and deliberate fallback behavior can be correct. Identify the particular invariant being hidden or bypassed, not the presence of a language construct.
 
+Before narrowing a type, trace production callers, including wrappers, conditional paths and supported external consumers. Distinguish a field that may be omitted from a required field that can be null. For example, if every supported caller supplies `selection` and uses `null` for no selection, a story that omits it doesn't justify making the field optional. Adapt the fixture to the contract. If published clients can omit it or their behavior is unknown, flag the compatibility question instead of inferring a breaking change is safe from local usage.
+
 ### Preserve cohesion as code grows
 
 Look for a formerly cohesive module acquiring unrelated responsibilities, shared mutable state, or dependencies that make a local change require reading several distant flows. Consider decomposition around stable ownership or independently testable behavior.

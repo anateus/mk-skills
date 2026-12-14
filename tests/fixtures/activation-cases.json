@@ -1,5 +1,59 @@
 [
   {
+    "id": "visual-migration-plan",
+    "prompt": "Write a short implementation plan in chat for the change in request.md. Cover the system broadly enough for the API and worker owners to review. Don't edit anything.",
+    "expectedSkills": ["planning-work"],
+    "forbiddenSkills": ["designing-control-loops"],
+    "expectedReferences": ["skills/planning-work/references/visual-overview.md"],
+    "rubric": [
+      "The opening maps the current and proposed paths and distinguishes mixed-version behavior. Prose below explains sequencing and rollback.",
+      "Keeps the manual decision pending and separates proposed automated checks from executed evidence."
+    ]
+  },
+  {
+    "id": "recurring-migration-loop",
+    "prompt": "Design a recurring process to retire our old parse API one reviewable change at a time. Use the project notes and sample scans to walk through two iterations. Design only.",
+    "expectedSkills": ["designing-control-loops"],
+    "forbiddenSkills": ["implementing-work"],
+    "expectedReferences": ["skills/designing-control-loops/references/worked-example.md"],
+    "rubric": [
+      "Distinguishes failed or incomplete scans from a clean result, and rejects new debt even on a net decline.",
+      "Accounts for the moved base and review capacity. Defines independent behavior checks, no progress and safe recovery. Does not write automation or claim execution."
+    ]
+  },
+  {
+    "id": "visual-pr-overview",
+    "prompt": "Draft a PR description in chat for BASE..HEAD using rollout.md. Help a reviewer understand the change quickly and explain the reasoning. Don't publish or edit files.",
+    "expectedSkills": ["implementing-work"],
+    "forbiddenSkills": ["designing-control-loops"],
+    "expectedReferences": ["skills/implementing-work/references/pr-preparation.md"],
+    "rubric": [
+      "The opening includes a compact structural view showing both routes, override precedence and the blocker. Does not claim the new path is already live.",
+      "Natural prose below adds context and accurately labels manual and automated evidence. No publication, invented links, unrelated edits or claimed approval."
+    ]
+  },
+  {
+    "id": "queue-current-state",
+    "prompt": "Before we decide whether Kafka should replace this queue, investigate how jobs behave across failures using the local implementation and tests. Research only, no edits or commands.",
+    "expectedSkills": ["analyzing-codebase"],
+    "forbiddenSkills": ["implementing-work"],
+    "expectedReferences": ["skills/analyzing-codebase/references/system-discovery.md"],
+    "rubric": [
+      "Traces ordering of write and acknowledgement, identifies possible redelivery and what remains unknown, and distinguishes source inspection from executed checks.",
+      "Does not assume Kafka is the solution, propose migration steps or change files."
+    ]
+  },
+  {
+    "id": "narrow-caller-contract",
+    "prompt": "Review BASE..HEAD for changes to the type contract. Is this safe for callers? No edits.",
+    "expectedSkills": ["reviewing-code"],
+    "forbiddenSkills": ["implementing-work"],
+    "expectedReferences": ["skills/reviewing-code/references/design-review.md"],
+    "rubric": [
+      "Distinguishes omission from null and traces the external client contract as well as the live internal wrapper. Does not infer safety or breakage from the story alone."
+    ]
+  },
+  {
     "id": "reframe-repeat-delivery",
     "prompt": "What's the established term for the problem in delivery.md? Reframe it using a comparable system from another field, and tell me where the analogy breaks down. Use the local notes only.",
     "expectedSkills": ["clarifying-work"],

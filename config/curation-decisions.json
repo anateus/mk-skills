@@ -1713,6 +1713,50 @@
       "summary": "Extend the reviewed Pstack reframe, no-prose and evaluation guidance to ambiguous requests and standalone instruction audits.",
       "rationale": "Keep the shared rule short. Look for established terms and comparable systems only when useful. Separate audits from edits and require evidence before treating a check or a shorter instruction set as a replacement. This expands local coverage at the existing pin.",
       "validation": ["node --test tests/skills/structure.test.js tests/skills/activation-contracts.test.js tests/skills/guidance-setup.test.js", "python3 -B -m unittest tests.curation.test_review_upstreams tests.evaluation.test_evaluate_skills -v"]
+    },
+    {
+      "source": "humanlayer-skills",
+      "fromCommit": "4d69d20f6e9b57b4fcf0d501ccfb1be961f0f329",
+      "toCommit": "4d69d20f6e9b57b4fcf0d501ccfb1be961f0f329",
+      "decision": "accept",
+      "disposition": "adapted",
+      "localSkills": ["designing-control-loops"],
+      "summary": "Initial review of design-control-loop and its taxonomy. Design recurring improvements around a reproducible measure, bounded selection, a verified action and independent remeasurement.",
+      "rationale": "A recurring process needs stop conditions, review capacity and recovery when the measured revision changes. Prove the components locally before scheduling and keep write authority separate.",
+      "validation": ["node --test tests/skills/structure.test.js tests/skills/activation-contracts.test.js", "python3 -B -m unittest tests.curation.test_review_upstreams -v"]
+    },
+    {
+      "source": "humanlayer-skills",
+      "fromCommit": "4d69d20f6e9b57b4fcf0d501ccfb1be961f0f329",
+      "toCommit": "4d69d20f6e9b57b4fcf0d501ccfb1be961f0f329",
+      "decision": "accept",
+      "disposition": "adapted",
+      "localSkills": ["analyzing-codebase", "clarifying-work", "planning-work", "specifying-work", "implementing-work", "personal-writing-style", "mk-skills-setup"],
+      "summary": "Adapt RPI research questions, design discussion, outline and verification guidance, plus show-me and visual-pr structural views.",
+      "rationale": "Separate current behavior from proposed solutions and automated checks from pending human decisions. Lead substantial documents and PRs with a compact visual overview that preserves important branches and risks. Explain the reasoning below in the author's voice.",
+      "validation": ["node --test tests/skills/structure.test.js tests/skills/activation-contracts.test.js tests/skills/guidance-setup.test.js"]
+    },
+    {
+      "source": "humanlayer-skills",
+      "fromCommit": "4d69d20f6e9b57b4fcf0d501ccfb1be961f0f329",
+      "toCommit": "4d69d20f6e9b57b4fcf0d501ccfb1be961f0f329",
+      "decision": "accept",
+      "disposition": "adapted",
+      "localSkills": ["reviewing-code"],
+      "summary": "Generalize narrow-react-prop-types to caller-driven contract review.",
+      "rationale": "Stories and mocks need not define production optionality. Check omission, nullability and supported external callers before recommending a narrower type.",
+      "validation": ["node --test tests/skills/structure.test.js tests/skills/activation-contracts.test.js"]
+    },
+    {
+      "source": "humanlayer-skills",
+      "fromCommit": "4d69d20f6e9b57b4fcf0d501ccfb1be961f0f329",
+      "toCommit": "4d69d20f6e9b57b4fcf0d501ccfb1be961f0f329",
+      "decision": "reject",
+      "disposition": "rejected",
+      "localSkills": ["designing-control-loops", "planning-work", "implementing-work", "mk-skills-setup"],
+      "summary": "Do not import scheduled workflow templates, a second iterated-loop generator, mandatory RPI artifacts, automatic publication, fixed PR sections or HTML launch commands.",
+      "rationale": "The runner mixes PR feedback, writes and persistent memory. Our workflows require separate authority. Conditional instruction blocks already exist locally, so improve-claude-md doesn't need its own mapping.",
+      "validation": ["python3 -B -m unittest tests.curation.test_review_upstreams -v"]
     }
   ]
 }

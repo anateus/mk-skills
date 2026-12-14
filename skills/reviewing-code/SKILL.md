@@ -23,7 +23,7 @@ Inspect each axis separately so confidence in one never hides another:
    For guards, gates, defaults, triggers, skips, and empty results, exercise the actual consumer decision. Verify that invalid work stays blocked and valid work proceeds. Before weakening a check, identify its invariant and where enforcement moves.
 2. **Specification compliance:** map an existing specification's requirements and non-goals to the diff and evidence. Distinguish missing behavior from a flawed implementation.
 3. **Repository standards:** find `CODING_STANDARDS.md`, `CONTRIBUTING.md`, and equivalent guidance. Apply relevant conventions, architecture, tooling, and maintainability expectations.
-4. **Design and maintainability:** seek behavior-preserving simplification, canonical ownership, useful abstractions, explicit contracts, and sound orchestration. Apply [design checks](references/design-review.md) to changed code, even when tests pass.
+4. **Design and maintainability:** seek behavior-preserving simplification, canonical ownership, useful abstractions, explicit contracts and sound orchestration. Read [design checks](references/design-review.md) for changed code, including type-only changes. Before narrowing inputs, trace supported callers beyond fixtures and distinguish omission from null.
 5. **Executed behavior:** run a runnable change: the focused tests and the real code path with realistic input. Results an implementer, subagent, or CI comment reports are claims, not evidence.
 
 Read surrounding code to validate assumptions. Prefer executed paths and evidence over style speculation. Confirm the comparison point remains fixed before reporting.

@@ -4,7 +4,11 @@ A portable, curated software-development skill set for Codex and Claude Code. Se
 
 ## Curated skills
 
-The core set covers `clarifying-work`, `adversarial-refinement`, `specifying-work`, `planning-work`, `designing-tests`, `test-driven-development`, `diagnosing-bugs`, `investigating-incidents`, `implementing-work`, `reviewing-code`, `handling-review-feedback`, `verifying-work`, `handing-off-work`, `strict-mode`, and `curating-skills`. Supporting skills add `analyzing-codebase`, `auditing-instructions`, `building-verification-harnesses`, `data-spelunking`, `learning-from-mistakes`, `humanizer`, `zellij-agent-herder`, `personal-writing-style`, `subagent-artifact-discipline`, and `mk-skills-setup`.
+The core set covers `clarifying-work`, `adversarial-refinement`, `specifying-work`, `planning-work`, `designing-tests`, `test-driven-development`, `diagnosing-bugs`, `investigating-incidents`, `implementing-work`, `reviewing-code`, `handling-review-feedback`, `verifying-work`, `handing-off-work`, `strict-mode`, and `curating-skills`. Supporting skills add `analyzing-codebase`, `auditing-instructions`, `building-verification-harnesses`, `designing-control-loops`, `data-spelunking`, `learning-from-mistakes`, `humanizer`, `zellij-agent-herder`, `personal-writing-style`, `subagent-artifact-discipline`, and `mk-skills-setup`.
+
+Use [`designing-control-loops`](skills/designing-control-loops/SKILL.md) for recurring maintenance, such as [migrating obsolete imports](skills/designing-control-loops/references/worked-example.md) one reviewable change at a time. It separates measurement, selection, action and verification. Designing a loop doesn't schedule it.
+
+Substantial plans and PR descriptions start with a [visual overview](skills/planning-work/references/visual-overview.md) of the affected system. The prose below explains the decisions, evidence and tradeoffs. See [PR preparation](skills/implementing-work/references/pr-preparation.md) for an example.
 
 Use [`mk-skills-setup`](skills/mk-skills-setup/SKILL.md) to install shared guidance and opt out of individual rules per target.
 

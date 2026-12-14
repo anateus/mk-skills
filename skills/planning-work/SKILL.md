@@ -25,6 +25,8 @@ Use a small reversible probe for empirical feasibility questions. For broad comp
 
 When a consequential change establishes new module, type, or ownership boundaries, sketch the caller's real usage before settling those boundaries. Compare at least two genuinely different shapes and their invariants against existing entrypoints and consumers, then choose a shape whose interface keeps policy with its owner. This is a conditional design aid, not a ritual for every plan. Read [architecture sketch](references/architecture-sketch.md) when these boundaries are uncertain.
 
+For plans spanning components, owners or rollout stages, read [visual overview](references/visual-overview.md) before drafting, even for a short plan. Show the current and proposed paths up top. Explain tradeoffs below and separate planned checks from pending human judgment. Keep simple plans brief.
+
 ## Executable topology
 
 Plans can stay inline. Give each slice executable inputs, outputs and checks. Delegate independent slices with distinct owners when authorized and worthwhile. Verify peer results directly.

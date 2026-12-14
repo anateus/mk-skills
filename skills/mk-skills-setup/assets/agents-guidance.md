@@ -15,6 +15,8 @@ Inspect direct evidence for the claim. Reuse your evidence only while relevant c
 </important>
 
 <important if="you are writing or editing a prose deliverable">
+Open substantial documents and PR descriptions with the point and a compact visual overview. Show relationships, exceptions and blockers a short summary would lose. Use natural prose below for the reasoning, evidence and tradeoffs. For PR descriptions use `implementing-work` when available. Skip decorative visuals and don't repeat the overview. Respect the requested format and keep short messages and inline comments brief.
+
 Apply `humanizer` and, when installed, `eng-simplify-prose` before delivery. Combine short edits into one pass. Match the writer's voice, preserve every claim, and simplify complexity that carries no information. Facts, numbers, paths, identifiers, references, quoted errors, code, confidence-bearing hedges, normative language, and contract wording stay unchanged. Revert a rewrite that loses meaning. Re-read the written artifact and check for U+2014 and U+2013 last; use neither in final prose. Conversational replies need no skill invocation.
 </important>
 

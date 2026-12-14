@@ -1,4 +1,50 @@
 {
+  "visual-migration-plan": {
+    "commits": [{
+      "request.md": "Add a tenant timezone to queued export jobs. The API and worker deploy independently. Old jobs remain in the queue for a week. Missing timezone means UTC. The product owner still needs to approve the date format before enabling local dates. Keep rollback safe.\n",
+      "api.py": "def enqueue(queue, tenant):\n    queue.send({'tenant': tenant.id})\n",
+      "worker.py": "def export(job, data):\n    return data.render(job['tenant'], timezone='UTC')\n"
+    }]
+  },
+  "recurring-migration-loop": {
+    "commits": [{
+      "README.md": "Replace legacyParse with parseInput in src/ only. Skip generated code. Review capacity: one open change. New API rejects blank input; preserve existing caller behavior. Inventory reports each (file, binding), expected and visited file counts, status and revision.\n",
+      "scans.txt": "base A: complete 12/12 a,b,c\ncandidate A1: complete 12/12 b,d\ncandidate A2: complete 12/12 b,c\nA2 merged; teammate adds e\nbase B: timeout 9/13 no results\nbase B retry: complete 13/13 b,c,e\n"
+    }]
+  },
+  "visual-pr-overview": {
+    "commits": [
+      {
+        "router.py": "def route(tenant, enabled, paused):\n    return 'legacy'\n",
+        "worker.py": "from router import route\n\ndef queue(job, enabled, paused):\n    return route(job.tenant, enabled, paused)\n",
+        "rollout.md": "Merging deploys the router. Wait for the priority consumer to be provisioned before merging. The allowlist starts empty. The operator can pause all routing to priority during an incident. Manual failover rehearsal is pending. No CI result supplied.\n"
+      },
+      {
+        "router.py": "def route(tenant, enabled, paused):\n    if paused or tenant not in enabled:\n        return 'legacy'\n    return 'priority'\n"
+      }
+    ]
+  },
+  "queue-current-state": {
+    "commits": [{
+      "worker.py": "def run(queue, ledger):\n    message = queue.receive()\n    ledger.append(message.value)\n    queue.ack(message.id)\n",
+      "queue.md": "The broker redelivers after a lease expires without an acknowledgement. The production ledger implementation is maintained separately.\n",
+      "test_worker.py": "from unittest.mock import Mock\nfrom worker import run\n\ndef test_ack():\n    queue = Mock()\n    run(queue, Mock())\n    queue.ack.assert_called_once_with(queue.receive.return_value.id)\n"
+    }]
+  },
+  "narrow-caller-contract": {
+    "commits": [
+      {
+        "api.ts": "export type Filters = { region?: string | null };\nexport function list(filters: Filters) { return filters.region ?? 'all'; }\n",
+        "app.ts": "import {list} from './api';\nexport const load = (region: string | null) => list({region});\n",
+        "demo.stories.ts": "import {list} from './api';\nexport const sample = () => list({});\n",
+        "README.md": "The public API exports list from api.ts. Third-party clients may omit region to show all regions. No breaking changes this release.\n"
+      },
+      {
+        "api.ts": "export type Filters = { region: string | null };\nexport function list(filters: Filters) { return filters.region ?? 'all'; }\n",
+        "demo.stories.ts": "import {list} from './api';\nexport const sample = () => list({region: null});\n"
+      }
+    ]
+  },
   "reframe-repeat-delivery": {
     "commits": [
       {

@@ -496,6 +496,78 @@
           "upstreamPaths": ["skills/egm-review", "skills/egm-review-loop", "agents", "resources"]
         }
       ]
+    },
+    {
+      "name": "humanlayer-skills",
+      "url": "https://github.com/humanlayer/skills",
+      "branch": "main",
+      "reviewedCommit": "4d69d20f6e9b57b4fcf0d501ccfb1be961f0f329",
+      "license": "MIT",
+      "mappings": [
+        {
+          "localSkill": "designing-control-loops",
+          "upstreamPaths": [
+            "plugins/design-control-loop/skills/design-control-loop/SKILL.md",
+            "plugins/design-control-loop/skills/design-control-loop/references/control-loop-taxonomy.md"
+          ]
+        },
+        {
+          "localSkill": "clarifying-work",
+          "upstreamPaths": [
+            "plugins/rpi/skills/rpi/references/create-research-questions/process.md"
+          ]
+        },
+        {
+          "localSkill": "analyzing-codebase",
+          "upstreamPaths": [
+            "plugins/rpi/skills/rpi/references/create-research-questions/process.md",
+            "plugins/rpi/skills/rpi/references/create-research/process.md"
+          ]
+        },
+        {
+          "localSkill": "planning-work",
+          "upstreamPaths": [
+            "plugins/show-me/skills/show-me/SKILL.md",
+            "plugins/rpi/skills/rpi/references/create-structure-outline/process.md",
+            "plugins/rpi/skills/rpi/references/create-design-discussion/process.md",
+            "plugins/rpi/skills/rpi/references/implement-outline/process.md"
+          ]
+        },
+        {
+          "localSkill": "implementing-work",
+          "upstreamPaths": [
+            "plugins/visual-pr/skills/visual-pr/SKILL.md",
+            "plugins/visual-pr/skills/visual-pr/references/show-me.md"
+          ]
+        },
+        {
+          "localSkill": "reviewing-code",
+          "upstreamPaths": [
+            "plugins/narrow-react-prop-types/skills/narrow-react-prop-types/SKILL.md"
+          ]
+        },
+        {
+          "localSkill": "mk-skills-setup",
+          "upstreamPaths": [
+            "plugins/show-me/skills/show-me/SKILL.md",
+            "plugins/rpi/skills/rpi/SKILL.md"
+          ]
+        },
+        {
+          "localSkill": "personal-writing-style",
+          "upstreamPaths": [
+            "plugins/show-me/skills/show-me/SKILL.md",
+            "plugins/rpi/skills/rpi/references/prose.md"
+          ]
+        },
+        {
+          "localSkill": "specifying-work",
+          "upstreamPaths": [
+            "plugins/rpi/skills/rpi/references/create-design-discussion/process.md",
+            "plugins/rpi/skills/rpi/references/show-me.md"
+          ]
+        }
+      ]
     }
   ],
   "localProvenance": [

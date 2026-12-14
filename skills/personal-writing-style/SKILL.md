@@ -18,6 +18,8 @@ Learn recurring choices in the user's writing, then reproduce those choices with
 
 Follow stable traits first, then the relevant medium variant. Prefer several evidenced habits over conspicuous imitation of one phrase. When the requested genre is absent from the profile, use stable traits and state that the medium-specific match is inferred.
 
+For substantial documents and PR descriptions, make the opening useful to a reader who only scans it. Lead with the point and use a compact diagram, table or annotated diff to show how the important pieces relate. Keep qualifications that change the conclusion visible there. Use the writer's natural prose below for reasoning and detail. Skip a visual that adds no information. Respect the medium, especially short messages and inline review comments.
+
 If the profile conflicts with a contract, safety requirement, or the user's current instruction, follow the stronger constraint. Never add a personal anecdote, opinion, relationship, or claim that the user did not supply.
 
 After drafting, compare the result with the profile's positive traits and avoid list. Remove copied names, addresses, message fragments, and other corpus residue.

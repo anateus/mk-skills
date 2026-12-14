@@ -16,7 +16,9 @@ Reduce consequential uncertainty before choosing a solution. Scale the effort to
 
 Do not turn clarification into a generic interview or ask for facts available in the workspace.
 
-If an ambiguous description could name materially different problems, state the plausible interpretations in plain language and an observable discriminator for each. Check available evidence before asking, and ask only if a consequential choice remains. For example, "the export is slow" could mean it starts late (check time to first output) or runs slowly (check throughput after it starts). Do not build a taxonomy when the distinction does not matter.
+If different interpretations would change the work, name them and check what distinguishes them. For “the export is slow,” compare time to first output with throughput afterward. Skip distinctions that don't affect the decision.
+
+When a proposal could bias discovery, investigate current behavior first. Give researchers the scope and constraints, including safety requirements, without suggesting a preferred answer. Bring evidence and unresolved questions back to the design decision.
 
 When the user asks to reframe a problem, or missing domain terms or analogies could change a consequential decision, use [reframing](references/reframing.md). Skip this discovery for ordinary edits where the problem and decision are already clear.
 
