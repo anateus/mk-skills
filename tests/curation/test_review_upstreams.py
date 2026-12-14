@@ -257,6 +257,7 @@ class ReviewUpstreamsTests(unittest.TestCase):
         self.assertEqual(
             {
                 "clarifying-work", "curating-skills",
+                "auditing-instructions", "mk-skills-setup",
                 "verifying-work", "diagnosing-bugs", "reviewing-code",
                 "implementing-work", "handling-review-feedback",
                 "learning-from-mistakes", "personal-writing-style",

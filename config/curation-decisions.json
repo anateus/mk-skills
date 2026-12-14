@@ -1702,6 +1702,17 @@
       "summary": "Don't import fixed worker or retry limits, mandatory host preflights, automatic residual acceptance, or a blanket ban on execution in authorized analysis.",
       "rationale": "Read-only discovery doesn't authorize arbitrary code execution. Other modes may require a scoped run. Keep upstream commands and gates separate from local authority and verification.",
       "validation": ["python3 -B -m unittest tests.curation.test_review_upstreams -v", "node --test tests/skills/structure.test.js tests/skills/activation-contracts.test.js"]
+    },
+    {
+      "source": "cursor-plugins",
+      "fromCommit": "c6a1d764ee9eb0308ee099e17c04e566c76128b9",
+      "toCommit": "c6a1d764ee9eb0308ee099e17c04e566c76128b9",
+      "decision": "accept",
+      "disposition": "adapted",
+      "localSkills": ["clarifying-work", "mk-skills-setup", "auditing-instructions"],
+      "summary": "Extend the reviewed Pstack reframe, no-prose and evaluation guidance to ambiguous requests and standalone instruction audits.",
+      "rationale": "Keep the shared rule short. Look for established terms and comparable systems only when useful. Separate audits from edits and require evidence before treating a check or a shorter instruction set as a replacement. This expands local coverage at the existing pin.",
+      "validation": ["node --test tests/skills/structure.test.js tests/skills/activation-contracts.test.js tests/skills/guidance-setup.test.js", "python3 -B -m unittest tests.curation.test_review_upstreams tests.evaluation.test_evaluate_skills -v"]
     }
   ]
 }

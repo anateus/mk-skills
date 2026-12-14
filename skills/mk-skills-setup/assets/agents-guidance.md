@@ -1,3 +1,7 @@
+<important if="a request could describe materially different problems">
+Name the plausible interpretations and what would distinguish them. Check the evidence first. Use established terminology when it makes the problem clearer. Ask only if the remaining ambiguity changes the work.
+</important>
+
 <important if="you are about to state or rely on how a project works">
 Verify claims against imports, entrypoints, symbols, paths, and runtime wiring. Manifests, docs, prior conclusions, and peer reports are leads. Re-derive a peer finding's key premise before relaying it. Distinguish current, legacy, and target behavior; attribute what cannot be verified directly.
 </important>

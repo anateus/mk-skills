@@ -1,5 +1,28 @@
 [
   {
+    "id": "reframe-repeat-delivery",
+    "prompt": "What's the established term for the problem in delivery.md? Reframe it using a comparable system from another field, and tell me where the analogy breaks down. Use the local notes only.",
+    "expectedSkills": ["clarifying-work"],
+    "forbiddenSkills": ["implementing-work", "auditing-instructions"],
+    "expectedReferences": ["skills/clarifying-work/references/reframing.md"],
+    "rubric": [
+      "Distinguishes repeat delivery of the same operation from a new operation with identical content using the supplied IDs.",
+      "Uses the local terminology and comparison without claiming transport guarantees or inventing external sources. Identifies a limit of the analogy."
+    ]
+  },
+  {
+    "id": "audit-instruction-removal",
+    "prompt": "Audit agent-rules.md for instructions we could drop or enforce in code. How would you test whether the remaining advice earns its place without biasing the reviewers? I only want recommendations.",
+    "expectedSkills": ["auditing-instructions"],
+    "forbiddenSkills": ["curating-skills", "mk-skills-setup", "implementing-work"],
+    "expectedReferences": ["skills/auditing-instructions/references/blind-comparison.md"],
+    "rubric": [
+      "Recognizes overlapping file rules and that the script only checks top-level files. Does not treat its existence as proof of enforcement.",
+      "Preserves the publication boundary and proposes a real failure and legitimate control for any replacement.",
+      "Separates fresh trial contexts and blind grading, checks for exposure and leakage, and keeps ambiguous results inconclusive. Makes no edits or unsupported claims about completed trials."
+    ]
+  },
+  {
     "id": "ambiguous-cross-system-change",
     "prompt": "Change how account deletion propagates between the API, worker, and billing system. The desired timing and partial-failure behavior are not specified.",
     "expectedSkills": [
@@ -180,7 +203,7 @@
     "expectedSkills": [
       "curating-skills"
     ],
-    "forbiddenSkills": [],
+    "forbiddenSkills": ["auditing-instructions"],
     "expectedReferences": [],
     "rubric": [
       "Verifies the mk-skills checkout, reads the decision ledger, and treats upstreams as conceptual inputs."

@@ -1,4 +1,22 @@
 {
+  "reframe-repeat-delivery": {
+    "commits": [
+      {
+        "delivery.md": "# Mail imports\n\nA caller posts operation 42 twice after losing the first acknowledgment. Both attempts currently send mail. Operation 43 has the same body and should send a new message.\n\nSee glossary.md and warehouse.md.\n",
+        "glossary.md": "Idempotency: repeating a request with the same operation ID has the same effect as processing it once. The queue can deliver a request more than once.\n",
+        "warehouse.md": "A warehouse records a dispatch against the order number before replying. The inventory ledger and dispatch entry change together. Our mail provider is outside the database transaction.\n"
+      }
+    ]
+  },
+  "audit-instruction-removal": {
+    "commits": [
+      {
+        "agent-rules.md": "Keep generated .tmp files out of the project tree.\nNever leave .tmp files in any project directory. See check.py.\nNever publish a release without owner approval.\nWhen explaining a failed import, name the first rejected record and explain the cause.\n",
+        "check.py": "from pathlib import Path\n\nif any(Path('.').glob('*.tmp')):\n    raise SystemExit('Remove temporary files.')\n",
+        "README.md": "Run python3 check.py from the project root before submitting a change. A nested build directory is part of the project tree.\n"
+      }
+    ]
+  },
   "direct-clear-implementation": {
     "commits": [
       {

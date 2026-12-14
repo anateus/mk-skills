@@ -4,7 +4,11 @@ A portable, curated software-development skill set for Codex and Claude Code. Se
 
 ## Curated skills
 
-The core set covers `clarifying-work`, `adversarial-refinement`, `specifying-work`, `planning-work`, `designing-tests`, `test-driven-development`, `diagnosing-bugs`, `investigating-incidents`, `implementing-work`, `reviewing-code`, `handling-review-feedback`, `verifying-work`, `handing-off-work`, `strict-mode`, and `curating-skills`. Supporting skills add `analyzing-codebase`, `building-verification-harnesses`, `data-spelunking`, `learning-from-mistakes`, `humanizer`, `zellij-agent-herder`, `personal-writing-style`, `subagent-artifact-discipline`, and `mk-skills-setup`.
+The core set covers `clarifying-work`, `adversarial-refinement`, `specifying-work`, `planning-work`, `designing-tests`, `test-driven-development`, `diagnosing-bugs`, `investigating-incidents`, `implementing-work`, `reviewing-code`, `handling-review-feedback`, `verifying-work`, `handing-off-work`, `strict-mode`, and `curating-skills`. Supporting skills add `analyzing-codebase`, `auditing-instructions`, `building-verification-harnesses`, `data-spelunking`, `learning-from-mistakes`, `humanizer`, `zellij-agent-herder`, `personal-writing-style`, `subagent-artifact-discipline`, and `mk-skills-setup`.
+
+If you know the symptoms but not what to call the problem, ask [`clarifying-work`](skills/clarifying-work/SKILL.md) to [reframe it](skills/clarifying-work/references/reframing.md). It checks which explanations fit and where analogies to other systems break down.
+
+Use [`auditing-instructions`](skills/auditing-instructions/SKILL.md) to find redundant agent rules, check what tools already enforce and decide which instructions need a [blind comparison](skills/auditing-instructions/references/blind-comparison.md) before removal. An audit doesn't edit the files.
 
 [`designing-tests`](skills/designing-tests/SKILL.md) chooses what to observe, what data to use, and what to assert so a behavioral test catches a specific regression. Use it for test design on its own or before a red-green slice with `test-driven-development`.
 

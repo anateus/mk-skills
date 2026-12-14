@@ -411,6 +411,17 @@
           "upstreamPaths": ["pstack/skills/reframe/SKILL.md"]
         },
         {
+          "localSkill": "mk-skills-setup",
+          "upstreamPaths": ["pstack/skills/reframe/SKILL.md"]
+        },
+        {
+          "localSkill": "auditing-instructions",
+          "upstreamPaths": [
+            "pstack/skills/no-prose/SKILL.md",
+            "pstack/skills/poteto-mode/playbooks/eval.md"
+          ]
+        },
+        {
           "localSkill": "curating-skills",
           "upstreamPaths": [
             "pstack/skills/no-prose/SKILL.md",

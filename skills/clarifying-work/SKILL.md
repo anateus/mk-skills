@@ -1,6 +1,6 @@
 ---
 name: clarifying-work
-description: Resolve consequential uncertainty from evidence. Use for ambiguous or integration-heavy work, or tracker tickets whose unresolved choices could cause substantial rework.
+description: Resolve consequential uncertainty from evidence. Use for ambiguous or integration-heavy work, tracker tickets with material unresolved choices, or requests to reframe a problem or find useful domain terms and analogies.
 ---
 
 # Clarifying Work
@@ -17,6 +17,8 @@ Reduce consequential uncertainty before choosing a solution. Scale the effort to
 Do not turn clarification into a generic interview or ask for facts available in the workspace.
 
 If an ambiguous description could name materially different problems, state the plausible interpretations in plain language and an observable discriminator for each. Check available evidence before asking, and ask only if a consequential choice remains. For example, "the export is slow" could mean it starts late (check time to first output) or runs slowly (check throughput after it starts). Do not build a taxonomy when the distinction does not matter.
+
+When the user asks to reframe a problem, or missing domain terms or analogies could change a consequential decision, use [reframing](references/reframing.md). Skip this discovery for ordinary edits where the problem and decision are already clear.
 
 For empirical uncertainty, run the smallest reversible feasibility probe within the task's authority. Label temporary artifacts and report what the probe establishes. A feasibility question does not authorize shipping a prototype.
 
